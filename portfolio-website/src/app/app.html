@@ -1,0 +1,53 @@
+<!-- Portfolio Application -->
+<div class="portfolio-app" [class.dark-theme]="isDarkTheme()">
+  
+  <!-- Navigation -->
+  <app-navbar [isDarkTheme]="isDarkTheme()" (toggleTheme)="toggleTheme()"></app-navbar>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Banner/Hero Section -->
+    <section id="home">
+      <app-banner></app-banner>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about">
+      <app-about></app-about>
+    </section>
+    
+    <!-- Technical Skills Section -->
+    <section id="technical-skills">
+      <app-technical-skills></app-technical-skills>
+    </section>
+    
+    <!-- Experiences Section -->
+    <section id="experiences">
+      <app-experiences></app-experiences>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects">
+      <app-projects></app-projects>
+    </section>
+    
+    <!-- Creative Skills Section -->
+    <section id="creative-skills">
+      <app-creative-skills></app-creative-skills>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+      <app-contact></app-contact>
+    </section>
+    
+  </main>
+  
+  <!-- Footer -->
+  <app-footer></app-footer>
+  
+  <!-- Router Outlet for routing -->
+  <router-outlet />
+  
+</div>

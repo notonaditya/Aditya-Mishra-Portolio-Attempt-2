@@ -1,0 +1,202 @@
+/* Technical Skills Section Glassmorphism Styling */
+.skills-section {
+  background: linear-gradient(135deg, rgba(118, 75, 162, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
+}
+
+.skills-content {
+  display: grid;
+  gap: 3rem;
+}
+
+/* Skill Category Containers */
+.skill-category {
+  h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+    text-align: center;
+  }
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.skill-item {
+  .skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    
+    .skill-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+    
+    .skill-level {
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+  }
+  
+  .skill-bar {
+    height: 8px;
+    background: var(--surface-dark);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      position: relative;
+      transition: width 1.5s ease-out 0.5s;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, 
+          transparent, 
+          rgba(255, 255, 255, 0.4), 
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+    }
+  }
+}
+
+/* Tools Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+  transition: var(--transition-bounce);
+  
+  &:hover {
+    transform: translateY(-10px) scale(1.05);
+    
+    svg {
+      transform: scale(1.1);
+    }
+  }
+  
+  svg {
+    margin-bottom: 1rem;
+    color: #667eea;
+    transition: var(--transition-smooth);
+  }
+  
+  span {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+  }
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Skill Loading Animation */
+.skill-item {
+  opacity: 0;
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.skill-category:nth-child(1) .skill-item {
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  &:nth-child(5) { animation-delay: 0.5s; }
+  &:nth-child(6) { animation-delay: 0.6s; }
+}
+
+.skill-category:nth-child(2) .skill-item {
+  &:nth-child(1) { animation-delay: 0.7s; }
+  &:nth-child(2) { animation-delay: 0.8s; }
+  &:nth-child(3) { animation-delay: 0.9s; }
+  &:nth-child(4) { animation-delay: 1.0s; }
+  &:nth-child(5) { animation-delay: 1.1s; }
+  &:nth-child(6) { animation-delay: 1.2s; }
+}
+
+.skill-category:nth-child(3) .skill-item {
+  &:nth-child(1) { animation-delay: 1.3s; }
+  &:nth-child(2) { animation-delay: 1.4s; }
+  &:nth-child(3) { animation-delay: 1.5s; }
+  &:nth-child(4) { animation-delay: 1.6s; }
+  &:nth-child(5) { animation-delay: 1.7s; }
+  &:nth-child(6) { animation-delay: 1.8s; }
+}
+
+.tool-item {
+  opacity: 0;
+  animation: slideUp 0.6s ease-out forwards;
+  
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  &:nth-child(5) { animation-delay: 0.5s; }
+  &:nth-child(6) { animation-delay: 0.6s; }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-content {
+    gap: 2rem;
+  }
+  
+  .skill-category h3 {
+    font-size: 1.5rem;
+  }
+  
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .tool-item {
+    padding: 1.5rem 1rem;
+    
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}

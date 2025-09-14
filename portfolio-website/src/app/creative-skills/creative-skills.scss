@@ -1,0 +1,331 @@
+/* Creative Skills Section Glassmorphism Styling */
+.creative-section {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+}
+
+.creative-content {
+  display: grid;
+  gap: 4rem;
+}
+
+/* Video Gallery Styling */
+.video-gallery {
+  h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  
+  .gallery-description {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+  
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+}
+
+.video-item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: var(--transition-bounce);
+  
+  &:hover {
+    transform: translateY(-10px) scale(1.02);
+    
+    .video-thumbnail .play-overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .video-placeholder {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.video-thumbnail {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  background: var(--surface-medium);
+  
+  .video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+    
+    svg {
+      opacity: 0.6;
+      margin-bottom: 1rem;
+      color: #667eea;
+    }
+    
+    p {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0;
+    }
+  }
+  
+  .play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    
+    .play-button {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: var(--transition-bounce);
+      
+      &:hover {
+        transform: scale(1.1);
+        background: rgba(102, 126, 234, 0.8);
+      }
+      
+      svg {
+        margin-left: 4px; // Visual centering for play icon
+      }
+    }
+  }
+}
+
+.video-info {
+  padding: 2rem;
+  flex: 1;
+  
+  h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+  
+  p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+  
+  .video-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    
+    .tag {
+      background: var(--surface-medium);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.75rem;
+      border-radius: 15px;
+      border: 1px solid var(--border-medium);
+      transition: var(--transition-smooth);
+      
+      &:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  
+  .testimonials-description {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+  
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+  }
+}
+
+.testimonial-card {
+  padding: 2.5rem;
+  transition: var(--transition-bounce);
+  
+  &:hover {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+.testimonial-content {
+  margin-bottom: 2rem;
+  
+  .quote-icon {
+    margin-bottom: 1.5rem;
+    
+    svg {
+      color: #667eea;
+      opacity: 0.8;
+    }
+  }
+  
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin: 0;
+  }
+}
+
+.testimonial-author {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  .author-info {
+    h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      margin: 0;
+    }
+    
+    span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+  }
+  
+  .rating {
+    display: flex;
+    gap: 0.25rem;
+    
+    svg {
+      color: #ffd700;
+    }
+  }
+}
+
+/* Animation */
+.video-item {
+  opacity: 0;
+  animation: slideUp 0.6s ease-out forwards;
+  
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+}
+
+.testimonial-card {
+  opacity: 0;
+  animation: slideUp 0.6s ease-out forwards;
+  
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .creative-content {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-gallery {
+    .video-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+  
+  .video-thumbnail {
+    height: 180px;
+  }
+  
+  .video-info {
+    padding: 1.5rem;
+    
+    h4 {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .testimonials-section .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .testimonial-card {
+    padding: 2rem;
+  }
+  
+  .play-overlay .play-button {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .creative-section {
+    .creative-content {
+      gap: 2rem;
+    }
+  }
+  
+  .video-gallery h3,
+  .testimonials-section h3 {
+    font-size: 1.6rem;
+  }
+  
+  .video-info .video-tags .tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+}
